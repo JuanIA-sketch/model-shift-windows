@@ -1,0 +1,24 @@
+{
+  "name": "model-shift",
+  "productName": "Model Shift",
+  "version": "1.0.0",
+  "description": "Terminal embebida de PowerShell con palanca de cambios para cambiar el modelo activo de Claude Code",
+  "author": "Charly <charly.caro98@gmail.com> (https://charly.marketing)",
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:pty": "electron test/test-pty.js",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "node-pty": "1.1.0"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}
