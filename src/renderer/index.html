@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>Model Shift</title>
+  <link rel="stylesheet" href="../../node_modules/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="terminal-pane">
+      <div id="terminal"></div>
+    </main>
+
+    <aside id="shifter-pane">
+      <header class="brand">
+        <h1>MODEL<span>SHIFT</span></h1>
+        <p class="brand-sub">charly.marketing</p>
+      </header>
+
+      <div class="dash">
+        <div class="dash-gear" id="dash-gear">N</div>
+        <div class="dash-model" id="dash-model">neutral</div>
+      </div>
+
+      <div id="gearshift-container"></div>
+
+      <footer class="shifter-footer">
+        <p id="claude-status" class="claude-status"></p>
+      </footer>
+    </aside>
+  </div>
+
+  <script src="../../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="terminal.js"></script>
+  <script src="gearshift.js"></script>
+</body>
+</html>

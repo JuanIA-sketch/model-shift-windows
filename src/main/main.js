@@ -20,6 +20,9 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
+      // Sin esto, rAF se pausa cuando otra ventana tapa la app: la animación
+      // de la palanca quedaría congelada y el output de la terminal también.
+      backgroundThrottling: false,
     },
   });
 
@@ -39,6 +42,36 @@ app.whenReady().then(() => {
   win.webContents.once('did-finish-load', () => {
     ptyManager.start();
   });
+
+  // Modo debug: MODEL_SHIFT_SHOT=<ruta.png> captura la ventana y sale.
+  // MODEL_SHIFT_TEST_GEAR=<1-5|R> simula un click en esa marcha antes de capturar.
+  if (process.env.MODEL_SHIFT_SHOT) {
+    if (process.env.MODEL_SHIFT_TEST_GEAR) {
+      const gear = process.env.MODEL_SHIFT_TEST_GEAR;
+      setTimeout(() => {
+        win.webContents.executeJavaScript(`(() => {
+          const el = document.querySelector('.slot[data-gear="${gear}"]');
+          if (!el) return 'NO-EL';
+          el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          return 'dispatched; dash=' + document.getElementById('dash-gear').textContent;
+        })()`)
+          .then((r) => console.log('test-gear:', r))
+          .catch((err) => console.error('test-gear failed:', err.message));
+      }, Number(process.env.MODEL_SHIFT_SHOT_DELAY || 5000) - 2500);
+    }
+    setTimeout(async () => {
+      try {
+        const buffer = await win.webContents.executeJavaScript('window.__modelShiftReadBuffer()');
+        console.log('--- terminal buffer ---\n' + buffer + '\n--- end buffer ---');
+        const image = await win.webContents.capturePage();
+        require('fs').writeFileSync(process.env.MODEL_SHIFT_SHOT, image.toPNG());
+        console.log('screenshot:', process.env.MODEL_SHIFT_SHOT);
+      } catch (err) {
+        console.error('screenshot failed:', err.message);
+      }
+      app.quit();
+    }, Number(process.env.MODEL_SHIFT_SHOT_DELAY || 5000));
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
