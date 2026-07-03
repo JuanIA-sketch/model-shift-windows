@@ -46,6 +46,14 @@ app.whenReady().then(() => {
   // Modo debug: MODEL_SHIFT_SHOT=<ruta.png> captura la ventana y sale.
   // MODEL_SHIFT_TEST_GEAR=<1-5|R> simula un click en esa marcha antes de capturar.
   if (process.env.MODEL_SHIFT_SHOT) {
+    // MODEL_SHIFT_TEST_TRUST=1: confirma el diálogo de confianza de claude
+    // (Enter) a los 12s, para que el comando de la marcha no se lo trague.
+    if (process.env.MODEL_SHIFT_TEST_TRUST) {
+      setTimeout(() => {
+        win.webContents.executeJavaScript(`window.modelShift.sendInput('\\r')`)
+          .catch((err) => console.error('test-trust failed:', err.message));
+      }, 12000);
+    }
     if (process.env.MODEL_SHIFT_TEST_GEAR) {
       const gear = process.env.MODEL_SHIFT_TEST_GEAR;
       setTimeout(() => {

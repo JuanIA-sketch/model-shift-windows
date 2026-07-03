@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8f3ad9"/>
+      <stop offset="55%" stop-color="#7B2FBE"/>
+      <stop offset="100%" stop-color="#3d1a63"/>
+    </linearGradient>
+    <radialGradient id="knob" cx="0.35" cy="0.3" r="1">
+      <stop offset="0%" stop-color="#ffb37a"/>
+      <stop offset="45%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#a34400"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="4" y="4" width="248" height="248" rx="52" fill="url(#bg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="46" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+
+  <!-- Patrón H -->
+  <g stroke="#1c0f2b" stroke-width="26" stroke-linecap="round" fill="none">
+    <path d="M 68 66 L 68 190"/>
+    <path d="M 128 66 L 128 190"/>
+    <path d="M 188 66 L 188 190"/>
+    <path d="M 68 128 L 188 128"/>
+  </g>
+  <g stroke="#120a1d" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M 68 66 L 68 190"/>
+    <path d="M 128 66 L 128 190"/>
+    <path d="M 188 66 L 188 190"/>
+    <path d="M 68 128 L 188 128"/>
+  </g>
+
+  <!-- Vara y perilla en 5ª (arriba derecha) -->
+  <line x1="160" y1="128" x2="186" y2="84" stroke="#8a8794" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="190" cy="72" r="34" fill="url(#knob)" stroke="#7a3300" stroke-width="3"/>
+  <text x="190" y="73" font-family="Consolas, monospace" font-size="30" font-weight="700"
+        fill="#2b1200" text-anchor="middle" dominant-baseline="central">5</text>
+</svg>

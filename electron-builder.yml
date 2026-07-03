@@ -1,0 +1,41 @@
+appId: com.charly.modelshift
+productName: Model Shift
+copyright: © 2026 Charly.marketing
+
+directories:
+  output: dist
+  buildResources: assets
+
+files:
+  - src/**/*
+  - package.json
+
+# node-pty es N-API: el prebuild descargado en npm install ya funciona dentro
+# de Electron. Desactivar el rebuild evita depender de VS Build Tools.
+npmRebuild: false
+
+# Los binarios nativos no pueden ejecutarse desde dentro del asar.
+asarUnpack:
+  - "**/node_modules/node-pty/**"
+
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Model Shift
+  artifactName: ModelShift-Setup-${version}.${ext}
+
+# Bonus multiplataforma: ejecutar `npm run build:mac` EN UN MAC.
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: [arm64, x64]
